@@ -1,11 +1,11 @@
-﻿# Télécommande PowerPoint pour téléphone
-# Lance un petit serveur sur l'ordinateur. Le téléphone ouvre une page web
-# et chaque bouton envoie une touche clavier à PowerPoint (flèches, écran noir).
+# Telecommande PowerPoint pour telephone
+# Lance un petit serveur sur l'ordinateur. Le telephone ouvre une page web
+# et chaque bouton envoie une touche clavier a PowerPoint (fleches, ecran noir).
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 
-# Code secret pour que personne d'autre sur le Wi-Fi ne puisse piloter la présentation
+# Code secret pour que personne d'autre sur le Wi-Fi ne puisse piloter la presentation
 $code = Get-Random -Minimum 1000 -Maximum 10000
 
 $keys = @{
@@ -21,7 +21,7 @@ $html = @'
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Télécommande</title>
+<title>T&eacute;l&eacute;commande</title>
 <style>
   * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; }
@@ -44,13 +44,13 @@ $html = @'
 </head>
 <body>
   <div id="top">
-    <button id="timer" title="Toucher : démarrer / pause. Appui long : remise à zéro">00:00</button>
-    <div id="status">Connecté</div>
+    <button id="timer" title="Toucher : d&eacute;marrer / pause. Appui long : remise &agrave; z&eacute;ro">00:00</button>
+    <div id="status">Connect&eacute;</div>
   </div>
-  <button id="next">SUIVANT ▶</button>
+  <button id="next">SUIVANT &#9654;</button>
   <div id="row">
-    <button id="prev">◀ Précédent</button>
-    <button id="black">Écran<br>noir</button>
+    <button id="prev">&#9664; Pr&eacute;c&eacute;dent</button>
+    <button id="black">&Eacute;cran<br>noir</button>
   </div>
 <script>
   const base = location.pathname.replace(/\/$/, '');
@@ -60,7 +60,7 @@ $html = @'
     try {
       const r = await fetch(base + '/k/' + cmd, { method: 'POST', cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);
-      status.textContent = 'Connecté';
+      status.textContent = 'Connect&eacute;';
       status.style.color = '#888';
     } catch (e) {
       btn.classList.add('err');
@@ -74,7 +74,7 @@ $html = @'
     b.addEventListener('click', () => send(id, b));
   }
 
-  // Chronomètre : toucher = démarrer/pause, appui long = remise à zéro
+  // Chronom&egrave;tre : toucher = d&eacute;marrer/pause, appui long = remise &agrave; z&eacute;ro
   const t = document.getElementById('timer');
   let start = null, acc = 0, tick = null, pressTimer = null, longPress = false;
   const fmt = ms => { const s = Math.floor(ms / 1000);
@@ -125,11 +125,11 @@ function Handle-Client($client) {
         Send-Response $stream '200 OK' 'text/plain' 'ok'
     }
     else {
-        Send-Response $stream '404 Not Found' 'text/plain; charset=utf-8' 'Adresse incorrecte : vérifie le code affiché sur l''ordinateur.'
+        Send-Response $stream '404 Not Found' 'text/plain; charset=utf-8' 'Adresse incorrecte : verifie le code affiche sur l''ordinateur.'
     }
 }
 
-# Démarre le serveur sur le premier port libre
+# Demarre le serveur sur le premier port libre
 $listener = $null
 foreach ($p in 8080..8099) {
     try {
@@ -139,35 +139,35 @@ foreach ($p in 8080..8099) {
         break
     } catch { $listener = $null }
 }
-if (-not $listener) { Write-Host 'Impossible de démarrer : aucun port libre entre 8080 et 8099.' -ForegroundColor Red; exit 1 }
+if (-not $listener) { Write-Host 'Impossible de demarrer : aucun port libre entre 8080 et 8099.' -ForegroundColor Red; exit 1 }
 
-# Adresses de l'ordinateur sur le réseau
+# Adresses de l'ordinateur sur le reseau
 $ips = [System.Net.Dns]::GetHostAddresses([System.Net.Dns]::GetHostName()) |
     Where-Object { $_.AddressFamily -eq 'InterNetwork' -and -not $_.ToString().StartsWith('127.') -and -not $_.ToString().StartsWith('169.254.') } |
     ForEach-Object { $_.ToString() }
 
 Clear-Host
 Write-Host ''
-Write-Host '  ================ TÉLÉCOMMANDE PRÊTE ================' -ForegroundColor Green
+Write-Host '  ================ TELECOMMANDE PRETE ================' -ForegroundColor Green
 Write-Host ''
-Write-Host '  Sur ton téléphone (même Wi-Fi), ouvre dans le navigateur :' -ForegroundColor White
+Write-Host '  Sur ton telephone (meme Wi-Fi), ouvre dans le navigateur :' -ForegroundColor White
 Write-Host ''
 if ($ips) {
     foreach ($ip in $ips) { Write-Host "      http://${ip}:$port/$code" -ForegroundColor Yellow }
-    if (@($ips).Count -gt 1) { Write-Host '  (plusieurs adresses : essaie la première, sinon la suivante)' -ForegroundColor DarkGray }
+    if (@($ips).Count -gt 1) { Write-Host '  (plusieurs adresses : essaie la premiere, sinon la suivante)' -ForegroundColor DarkGray }
 } else {
-    Write-Host '  Aucun réseau détecté ! Connecte l''ordinateur au Wi-Fi puis relance.' -ForegroundColor Red
+    Write-Host '  Aucun reseau detecte ! Connecte l''ordinateur au Wi-Fi puis relance.' -ForegroundColor Red
 }
 Write-Host ''
 Write-Host '  Ensuite : lance ton diaporama PowerPoint (F5) et clique' -ForegroundColor White
 Write-Host '  une fois dessus pour qu''il soit au premier plan.' -ForegroundColor White
 Write-Host ''
-Write-Host '  Laisse cette fenêtre ouverte (tu peux la réduire).' -ForegroundColor DarkGray
-Write-Host '  Pour arrêter : ferme cette fenêtre.' -ForegroundColor DarkGray
+Write-Host '  Laisse cette fenetre ouverte (tu peux la reduire).' -ForegroundColor DarkGray
+Write-Host '  Pour arreter : ferme cette fenetre.' -ForegroundColor DarkGray
 Write-Host '  ====================================================' -ForegroundColor Green
 Write-Host ''
 
-# Boucle principale (non bloquante, pour que les connexions inactives du navigateur ne gênent pas)
+# Boucle principale (non bloquante, pour que les connexions inactives du navigateur ne genent pas)
 $clients = New-Object System.Collections.ArrayList
 try {
     while ($true) {
