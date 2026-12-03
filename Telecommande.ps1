@@ -60,7 +60,7 @@ $html = @'
     try {
       const r = await fetch(base + '/k/' + cmd, { method: 'POST', cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);
-      status.textContent = 'Connect&eacute;';
+      status.textContent = 'Connect\u00e9';
       status.style.color = '#888';
     } catch (e) {
       btn.classList.add('err');
